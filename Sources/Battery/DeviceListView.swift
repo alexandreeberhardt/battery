@@ -6,34 +6,13 @@ struct DeviceListView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if store.devices.isEmpty {
-                emptyState
-            } else {
-                ForEach(store.devices) { device in
-                    DeviceRow(device: device)
-                }
+            ForEach(store.devices) { device in
+                DeviceRow(device: device)
             }
         }
         .padding(14)
         .frame(width: 280, alignment: .leading)
         .onAppear { store.refresh() }
-    }
-
-    private var emptyState: some View {
-        VStack(spacing: 6) {
-            Image(systemName: "battery.100percent")
-                .font(.system(size: 22))
-                .foregroundStyle(.secondary)
-            Text("No devices")
-                .font(.system(size: 13, weight: .semibold))
-            Text("Connect AirPods, a mouse or a keyboard to see its battery.")
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
     }
 }
 
