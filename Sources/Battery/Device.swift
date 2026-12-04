@@ -17,6 +17,8 @@ enum BatteryPart: String {
 struct Battery: Hashable {
     let part: BatteryPart
     let level: Int
+    // A level remembered from earlier, which may no longer be true.
+    var isStale = false
 }
 
 struct Device: Identifiable, Hashable {

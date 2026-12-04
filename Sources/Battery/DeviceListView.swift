@@ -83,6 +83,8 @@ private struct DeviceRow: View {
             LevelView(level: battery.level)
         }
         .foregroundStyle(.secondary)
+        .opacity(battery.isStale ? 0.5 : 1)
+        .help(battery.isStale ? String(localized: "Last known level") : "")
         .padding(.leading, iconSize + spacing)
     }
 }

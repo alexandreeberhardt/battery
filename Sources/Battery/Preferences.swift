@@ -3,6 +3,7 @@ import Foundation
 enum PrefKey {
     static let menuLabel = "menuLabel"
     static let lowBatteryAlert = "lowBatteryAlert"
+    static let lastCaseLevels = "lastCaseLevels"
 }
 
 enum MenuLabelStyle: String, CaseIterable, Identifiable {

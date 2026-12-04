@@ -11,10 +11,30 @@ enum BluetoothReader {
     static func parse(_ data: Data) -> [Device] {
         guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let controllers = root["SPBluetoothDataType"] as? [[String: Any]] else { return [] }
+        rememberCaseLevels(controllers.flatMap { $0["device_not_connected"] as? [[String: Any]] ?? [] })
         let entries = controllers.flatMap { $0["device_connected"] as? [[String: Any]] ?? [] }
+        rememberCaseLevels(entries)
         return entries.flatMap { entry in
             entry.compactMap { name, info in device(named: name, info: info as? [String: Any] ?? [:]) }
         }
+    }
+
+    // macOS gives the case level only while the AirPods sit in the open case, so keep the last one seen.
+    private static func rememberCaseLevels(_ entries: [[String: Any]]) {
+        var levels = UserDefaults.standard.dictionary(forKey: PrefKey.lastCaseLevels) as? [String: Int] ?? [:]
+        for (name, info) in entries.flatMap({ $0 }) {
+            guard let info = info as? [String: Any], let level = percent(info["device_batteryLevelCase"]) else { continue }
+            levels[deviceID(name: name, info: info)] = level
+        }
+        UserDefaults.standard.set(levels, forKey: PrefKey.lastCaseLevels)
+    }
+
+    private static func lastCaseLevel(for id: String) -> Int? {
+        (UserDefaults.standard.dictionary(forKey: PrefKey.lastCaseLevels) as? [String: Int])?[id]
+    }
+
+    private static func deviceID(name: String, info: [String: Any]) -> String {
+        (info["device_address"] as? String).map(Device.normalizedAddress) ?? name
     }
 
     private static let batteryKeys: [(String, BatteryPart)] = [
@@ -25,17 +45,22 @@ enum BluetoothReader {
     ]
 
     private static func device(named name: String, info: [String: Any]) -> Device? {
-        let batteries = batteryKeys.compactMap { key, part in
+        var batteries = batteryKeys.compactMap { key, part in
             percent(info[key]).map { Battery(part: part, level: $0) }
         }
         guard !batteries.isEmpty else { return nil }
-        let address = (info["device_address"] as? String).map(Device.normalizedAddress)
+        let id = deviceID(name: name, info: info)
+        let hasBuds = batteries.contains { $0.part == .left || $0.part == .right }
+        let hasCase = batteries.contains { $0.part == .chargingCase }
+        if hasBuds, !hasCase, let level = lastCaseLevel(for: id) {
+            batteries.append(Battery(part: .chargingCase, level: level, isStale: true))
+        }
         let kind = DeviceKind.guess(
             name: name,
             minorType: info["device_minorType"] as? String,
             productID: info["device_productID"] as? String
         )
-        return Device(id: address ?? name, name: name, kind: kind, batteries: batteries)
+        return Device(id: id, name: name, kind: kind, batteries: batteries)
     }
 
     // Levels come as "85%"; a plain number is accepted too.
