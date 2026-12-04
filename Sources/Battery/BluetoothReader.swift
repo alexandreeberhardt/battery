@@ -5,15 +5,18 @@ import Foundation
 enum BluetoothReader {
     static func read() -> [Device] {
         guard let data = runSystemProfiler() else { return [] }
-        return parse(data)
+        return parse(data, remembersCaseLevels: true)
     }
 
-    static func parse(_ data: Data) -> [Device] {
+    // Sample data is parsed without remembering, so made-up levels stay out of the preferences.
+    static func parse(_ data: Data, remembersCaseLevels: Bool = false) -> [Device] {
         guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let controllers = root["SPBluetoothDataType"] as? [[String: Any]] else { return [] }
-        rememberCaseLevels(controllers.flatMap { $0["device_not_connected"] as? [[String: Any]] ?? [] })
         let entries = controllers.flatMap { $0["device_connected"] as? [[String: Any]] ?? [] }
-        rememberCaseLevels(entries)
+        if remembersCaseLevels {
+            rememberCaseLevels(controllers.flatMap { $0["device_not_connected"] as? [[String: Any]] ?? [] })
+            rememberCaseLevels(entries)
+        }
         return entries.flatMap { entry in
             entry.compactMap { name, info in device(named: name, info: info as? [String: Any] ?? [:]) }
         }
