@@ -18,7 +18,7 @@ struct MenuBarLabel: View {
                 Image(systemName: Self.batterySymbol(for: level))
             }
         } else {
-            Image(systemName: "minus.plus.batteryblock")
+            Image(systemName: "battery.100percent")
         }
     }
 

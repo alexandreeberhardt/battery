@@ -21,7 +21,7 @@ struct DeviceListView: View {
 
     private var emptyState: some View {
         VStack(spacing: 6) {
-            Image(systemName: "minus.plus.batteryblock")
+            Image(systemName: "battery.100percent")
                 .font(.system(size: 22))
                 .foregroundStyle(.secondary)
             Text("No devices")
