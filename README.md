@@ -52,6 +52,7 @@ open ~/Applications/Battery.app
 
 - See the levels: click the item in the menu bar.
 - Open settings or quit: right-click it.
+- With no device connected, the item leaves the menu bar. Open the app again to reach its settings.
 
 ## Settings
 

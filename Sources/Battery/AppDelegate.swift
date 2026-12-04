@@ -23,6 +23,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    // With no device the item is hidden, so opening the app again is the way to its settings.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        openSettings()
+        return false
+    }
+
     private func showMenu(under window: NSWindow) {
         guard let view = window.contentView else { return }
         let menu = NSMenu()
