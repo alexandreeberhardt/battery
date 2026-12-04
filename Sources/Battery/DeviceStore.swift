@@ -45,6 +45,7 @@ final class DeviceStore: ObservableObject {
             if devices != self.devices {
                 self.devices = devices
             }
+            LowBatteryNotifier.shared.check(devices)
             isReading = false
             if needsAnotherRead {
                 needsAnotherRead = false

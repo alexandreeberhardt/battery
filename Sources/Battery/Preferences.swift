@@ -2,6 +2,7 @@ import Foundation
 
 enum PrefKey {
     static let menuLabel = "menuLabel"
+    static let lowBatteryAlert = "lowBatteryAlert"
 }
 
 enum MenuLabelStyle: String, CaseIterable, Identifiable {
@@ -14,6 +15,15 @@ enum MenuLabelStyle: String, CaseIterable, Identifiable {
         case .battery: String(localized: "Battery and level")
         case .icon: String(localized: "Battery only")
         }
+    }
+}
+
+// Levels a notification can be sent at; 0 means never.
+enum LowBatteryAlert {
+    static let choices = [0, 10, 20, 30]
+
+    static func title(for threshold: Int) -> String {
+        threshold == 0 ? String(localized: "Never") : formattedPercent(threshold)
     }
 }
 
