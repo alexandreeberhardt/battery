@@ -13,7 +13,7 @@ The menu bar shows the device that will run out first, with its level (`14%`). C
 
 ## Features
 
-- AirPods: left, right and case, when macOS knows them.
+- AirPods: left, right and case. macOS reports the case only while the AirPods sit in it, so the last known level stays, greyed out.
 - Magic Mouse, Magic Keyboard and Magic Trackpad, over Bluetooth or a cable.
 - Other Bluetooth devices that report their battery to macOS.
 - Levels at 20% or less turn red.
