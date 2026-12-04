@@ -1,0 +1,23 @@
+/* French translations of the interface. Keys are the English strings used in the code. */
+
+"%@ is at %@." = "%@ est à %@.";
+"Battery and level" = "Batterie et niveau";
+"Battery can't send notifications. Allow it in System Settings › Notifications." = "Battery ne peut pas envoyer de notifications. Autorisez-la dans Réglages Système › Notifications.";
+"Battery only" = "Batterie seule";
+"Battery Settings" = "Réglages de Battery";
+"Bluetooth device" = "Appareil Bluetooth";
+"Case" = "Boîtier";
+"Connect AirPods, a mouse or a keyboard to see its battery." = "Connectez des AirPods, une souris ou un clavier pour voir sa batterie.";
+"Device and level" = "Appareil et niveau";
+"Display" = "Affichage";
+"General" = "Général";
+"Left" = "Gauche";
+"Low battery" = "Batterie faible";
+"Menu bar" = "Barre des menus";
+"Never" = "Jamais";
+"No devices" = "Aucun appareil";
+"Notify at" = "Avertir à";
+"Open at login" = "Ouvrir au démarrage";
+"Quit Battery" = "Quitter Battery";
+"Right" = "Droite";
+"Settings…" = "Réglages…";
