@@ -4,6 +4,8 @@ The battery of your AirPods, mouse and keyboard, in the macOS menu bar.
 
 The menu bar shows the device that will run out first, with its level (`14%`). Click it to see every connected device in the standard system panel, with the left AirPod, the right one and the case on their own lines.
 
+**Nice thing:** when nothing is connected, the icon leaves the menu bar, so it stays clean.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
